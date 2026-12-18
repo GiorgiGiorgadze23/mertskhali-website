@@ -63,10 +63,12 @@ export async function SquadPage({ lang }: { lang: Lang }) {
 
 export async function MatchesPage({ lang, searchParams }: { lang: Lang; searchParams: Promise<{ tab?: string }> }) {
   const d = t(lang);
-  const tab = (await searchParams).tab === "results" ? "results" : "upcoming";
+  const asked = (await searchParams).tab;
   const [standings, matches] = await Promise.all([getStandings(), getMatches()]);
   refreshIfStale(standings);
   const { upcoming, results } = ourMatches(matches);
+  // No fixtures left (e.g. between seasons): open on the results instead of an empty list.
+  const tab = asked === "results" || (asked !== "upcoming" && upcoming.length === 0 && results.length > 0) ? "results" : "upcoming";
   const list = tab === "results" ? results : upcoming;
   return (
     <section className="container section">
@@ -74,7 +76,7 @@ export async function MatchesPage({ lang, searchParams }: { lang: Lang; searchPa
         <div className="main" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <h1 className="h1">{d.matchesTitle}</h1>
           <nav className="tabs" aria-label={d.matchesFilter} style={{ alignSelf: "flex-start" }}>
-            <Link href={L(lang, "/matches")} aria-current={tab === "upcoming" ? "page" : undefined}>{d.upcoming}</Link>
+            <Link href={L(lang, "/matches?tab=upcoming")} aria-current={tab === "upcoming" ? "page" : undefined}>{d.upcoming}</Link>
             <Link href={L(lang, "/matches?tab=results")} aria-current={tab === "results" ? "page" : undefined}>{d.results}</Link>
           </nav>
           <div className="match-list">
