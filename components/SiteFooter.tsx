@@ -7,11 +7,14 @@ export default function SiteFooter({ lang }: { lang: Lang }) {
   return (
     <footer className="site-footer">
       <div className="inner">
-        <div>
+        <div className="footer-brand">
+          <img src="/logo.png" alt="" width={56} height={56} />
+          <div>
           <strong>{d.clubFull}</strong>
           <div>{d.address}</div>
           <div>
             <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          </div>
           </div>
         </div>
         <nav aria-label={d.footerMenu}>
