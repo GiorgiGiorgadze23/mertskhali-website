@@ -82,7 +82,7 @@ function TextCard({ n, lang }: { n: News; lang: Lang }) {
 export default async function HomePage({ lang }: { lang: Lang }) {
   const d = t(lang);
   const [{ items: news }, standings, matches, video, { items: academy }] = await Promise.all([
-    getNews({ limit: 6, featuredFirst: true }),
+    getNews({ limit: 6 }),
     getStandings(),
     getMatches(),
     getLatestVideo().catch(() => null),
