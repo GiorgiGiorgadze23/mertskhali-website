@@ -530,3 +530,9 @@ a.hs-lead:hover { color: #fff; background: var(--ink-2); }
   .h-club { padding-top: 56px; padding-bottom: 56px; }
   .h-two { padding-bottom: 56px; }
 }
+
+.h-lead > .h-lead-cover { justify-content: flex-start; padding-top: 72px; }
+.h-lead-cover .badge { width: 150px; height: 150px; border-radius: 28px; }
+.h-lead-cover .badge img { width: 128px; height: 128px; }
+.h-lead-cover .name { display: none; }
+@media (max-width: 860px) { .h-lead > .h-lead-cover { padding-top: 48px; } .h-lead-cover .badge { width: 110px; height: 110px; } .h-lead-cover .badge img { width: 92px; height: 92px; } }

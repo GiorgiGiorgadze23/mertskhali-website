@@ -20,6 +20,8 @@ export type InboxItem = {
   published?: boolean;
   /** Only when the owner asked for the story to lead the home page. */
   featured?: boolean;
+  /** Set when a story's file was corrected after import: the saved copy is updated to match the file. */
+  sync?: boolean;
 };
 
 const DIR = join(process.cwd(), "content", "agent-inbox");
@@ -51,7 +53,16 @@ export async function importAgentInbox(db: Db): Promise<number> {
   let added = 0;
   for (const it of items) {
     const key = `agent:${it.key}`;
-    if (have.has(key)) continue;
+    if (have.has(key)) {
+      if (it.sync) {
+        await db
+          .from("news")
+          .update({ title: it.title.trim(), excerpt: it.excerpt?.trim() || null, body: it.body?.trim() || null, image_url: it.image_url || null })
+          .eq("fb_post_id", key)
+          .eq("source", "agent");
+      }
+      continue;
+    }
     const row: Record<string, unknown> = {
       title: it.title.trim(),
       slug: makeSlug(it.title),
