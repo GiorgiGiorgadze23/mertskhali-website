@@ -7,6 +7,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
+  icons: { apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] },
   appleWebApp: { capable: true, title: "მერცხალი", statusBarStyle: "default" },
   title: { default: dict.ka.metaTitle, template: "%s · სკ მერცხალი 1925" },
   description: dict.ka.metaDesc,

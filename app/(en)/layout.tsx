@@ -9,6 +9,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
+  icons: { apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] },
   appleWebApp: { capable: true, title: "მერცხალი", statusBarStyle: "default" },
   title: { default: dict.en.metaTitle, template: "%s · FC Mertskhali 1925" },
   description: dict.en.metaDesc,
