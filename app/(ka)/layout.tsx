@@ -5,6 +5,8 @@ import FontLinks from "@/components/FontLinks";
 import { dict } from "@/lib/i18n";
 import { SITE } from "@/lib/site";
 
+export const viewport = { viewportFit: "cover" as const, themeColor: "#0b1736" };
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   icons: { apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] },
