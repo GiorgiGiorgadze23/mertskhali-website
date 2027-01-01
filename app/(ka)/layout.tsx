@@ -7,6 +7,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
+  appleWebApp: { capable: true, title: "მერცხალი", statusBarStyle: "default" },
   title: { default: dict.ka.metaTitle, template: "%s · სკ მერცხალი 1925" },
   description: dict.ka.metaDesc,
   openGraph: { images: ["/logo-512.png"], locale: "ka_GE", siteName: "სკ მერცხალი 1925", type: "website" },

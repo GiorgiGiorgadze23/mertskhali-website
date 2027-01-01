@@ -57,7 +57,7 @@ export async function importAgentInbox(db: Db): Promise<number> {
       if (it.sync) {
         await db
           .from("news")
-          .update({ title: it.title.trim(), excerpt: it.excerpt?.trim() || null, body: it.body?.trim() || null, image_url: it.image_url || null })
+          .update({ title: it.title.trim(), excerpt: it.excerpt?.trim() || null, body: it.body?.trim() || null, image_url: it.image_url || null, fb_url: it.source_url || null })
           .eq("fb_post_id", key)
           .eq("source", "agent");
       }

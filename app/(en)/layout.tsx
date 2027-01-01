@@ -9,6 +9,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
+  appleWebApp: { capable: true, title: "მერცხალი", statusBarStyle: "default" },
   title: { default: dict.en.metaTitle, template: "%s · FC Mertskhali 1925" },
   description: dict.en.metaDesc,
   openGraph: { images: ["/logo-512.png"], locale: "en_US", siteName: "FC Mertskhali 1925", type: "website" },
